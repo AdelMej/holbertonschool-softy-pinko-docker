@@ -1,0 +1,28 @@
+---
+services:
+  back-end:
+    build:
+      context: ./back-end
+      dockerfile: ./Dockerfile
+    image: task6-back-end-1
+    ports:
+      - "5252"
+
+  front-end:
+    build:
+      context: ./front-end
+      dockerfile: ./Dockerfile
+    image: task6-front-end-1
+    ports:
+      - "9000"
+
+  proxy:
+    build:
+      context: ./proxy
+      dockerfile: Dockerfile
+    image: task6-proxy
+    ports:
+      - 8080:80
+    depends_on:
+      - back-end
+      - front-end
